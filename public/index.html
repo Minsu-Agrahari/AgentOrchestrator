@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f1218">
+    <meta name="description" content="Ask a question and get a thoughtful answer synthesized from multiple AI models.">
+    <title>AgentOrchestrator — AI chat</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="AgentOrchestrator home">
+                <span class="brand-mark" aria-hidden="true">
+                    <i></i><i></i><i></i>
+                </span>
+                <span>AgentOrchestrator</span>
+            </a>
+            <div class="header-actions">
+                <button class="theme-button" id="theme-toggle" type="button" aria-label="Switch to day mode" aria-pressed="false" title="Switch to day mode">
+                    <svg class="theme-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <circle cx="10" cy="10" r="3.3" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M10 1.8v2M10 16.2v2M18.2 10h-2M3.8 10h-2m14-5.8-1.4 1.4M5.6 14.4l-1.4 1.4m11.6 0-1.4-1.4M5.6 5.6 4.2 4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <svg class="theme-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M16.8 12.1A7.2 7.2 0 0 1 7.9 3.2a7.3 7.3 0 1 0 8.9 8.9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="theme-label" id="theme-label">Day mode</span>
+                </button>
+                <button class="new-chat-button" id="new-chat" type="button">New chat</button>
+            </div>
+        </header>
+
+        <main class="main-panel">
+            <section class="chat-scroll" id="chat-scroll">
+                <div class="chat-content">
+                    <div class="welcome" id="welcome">
+                        <h1>Ask once. Get one better<br>answer.</h1>
+                        <p class="welcome-copy">Your question goes to OpenAI, Gemini and Claude. Claude then reviews all three and combines the strongest parts into a single reply.</p>
+                        <div class="suggestions" aria-label="Example questions">
+                            <button class="suggestion" type="button" data-prompt="What is an API?">What is an API?</button>
+                            <button class="suggestion" type="button" data-prompt="Explain how DNS works">Explain how DNS works</button>
+                            <button class="suggestion" type="button" data-prompt="Compare SQL and NoSQL databases">Compare SQL and NoSQL databases</button>
+                        </div>
+                    </div>
+                    <section class="conversation-view" id="conversation" aria-live="polite" aria-label="Model responses" hidden>
+                        <div class="question-summary">
+                            <span class="section-label">YOUR QUESTION</span>
+                            <p id="current-question"></p>
+                        </div>
+                        <div class="result-grid" id="result-grid">
+                            <svg class="flow-lines" id="flow-lines" aria-hidden="true">
+                                <path class="flow-path flow-openai" id="flow-openai"></path>
+                                <path class="flow-path flow-gemini" id="flow-gemini"></path>
+                                <path class="flow-path flow-claude" id="flow-claude"></path>
+                            </svg>
+                            <article class="output-panel judge-panel" id="judge-panel">
+                                <header class="output-header">
+                                    <span class="provider-icon judge-icon" aria-hidden="true">✳</span>
+                                    <div class="output-heading">
+                                        <h2>Judge synthesis</h2>
+                                        <p id="judge-model">Final answer</p>
+                                    </div>
+                                    <span class="output-badge">FINAL</span>
+                                </header>
+                                <div class="output-content" id="judge-output"></div>
+                            </article>
+                            <section class="provider-stack" aria-label="Individual provider responses">
+                                <article class="output-panel provider-panel" id="openai-panel">
+                                    <header class="output-header">
+                                        <span class="provider-icon openai-icon" aria-hidden="true">O</span>
+                                        <div class="output-heading">
+                                            <h2>OpenAI</h2>
+                                            <p id="openai-model">Provider response</p>
+                                        </div>
+                                    </header>
+                                    <div class="output-content" id="openai-output"></div>
+                                </article>
+                                <article class="output-panel provider-panel" id="gemini-panel">
+                                    <header class="output-header">
+                                        <span class="provider-icon gemini-icon" aria-hidden="true">✦</span>
+                                        <div class="output-heading">
+                                            <h2>Gemini</h2>
+                                            <p id="gemini-model">Provider response</p>
+                                        </div>
+                                    </header>
+                                    <div class="output-content" id="gemini-output"></div>
+                                </article>
+                                <article class="output-panel provider-panel" id="claude-panel">
+                                    <header class="output-header">
+                                        <span class="provider-icon claude-icon" aria-hidden="true">C</span>
+                                        <div class="output-heading">
+                                            <h2>Claude</h2>
+                                            <p id="claude-model">Provider response</p>
+                                        </div>
+                                    </header>
+                                    <div class="output-content" id="claude-output"></div>
+                                </article>
+                            </section>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <footer class="composer-area">
+                <form class="composer" id="chat-form">
+                    <label class="sr-only" for="question">Ask AgentOrchestrator</label>
+                    <textarea id="question" name="question" rows="1" maxlength="4000" placeholder="Ask anything..." required></textarea>
+                    <button class="send-button" id="send-button" type="submit" aria-label="Send message" title="Send message">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M12 19V5m0 0L5.5 11.5M12 5l6.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </form>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
