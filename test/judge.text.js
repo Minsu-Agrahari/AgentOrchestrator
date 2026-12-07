@@ -10,7 +10,7 @@ response.push (await generateOpenAIResponse(question));
 response.push (await generateGeminiResponse(question));
 response.push (await generateClaudeResponse(question));
 
-const judgeClaudeOutput = judgeResponse (question, response);
+const judgeClaudeOutput = await judgeResponse (response);
 
-console.log("model output --> ",response)
-console.log('\n\n\nJudge output --> ', judgeClaudeOutput);
+console.log("provider output --> ",response)
+console.log('\n\n\nJudge output --> ', judgeClaudeOutput.response);

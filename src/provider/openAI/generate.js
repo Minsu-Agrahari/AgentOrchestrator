@@ -16,6 +16,7 @@ export const generateOpenAIResponse = async function (question) {
     return {
         provider: "openAI",
         model: response.model,
+        question,
         response: generatedText_OpenAI
     };
 };

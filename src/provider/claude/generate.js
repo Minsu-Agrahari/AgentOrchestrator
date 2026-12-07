@@ -22,6 +22,7 @@ export const generateClaudeResponse = async function (question) {
     return {
         provider: "claude",
         model: response.model,
+        question,
         response: generatedText
     };
 };

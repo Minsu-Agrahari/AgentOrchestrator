@@ -16,6 +16,7 @@ export const generateGeminiResponse = async function (question) {
     return {
         provider: "gemini",
         model: response.model,
+        question,
         response: generatedText_Gemini
     };
 };

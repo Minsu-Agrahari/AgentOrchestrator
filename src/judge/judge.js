@@ -8,18 +8,26 @@ const JUDGE_PROMPT = fs.readFileSync(
     'utf-8'
 );
 
-export const judgeResponse = async function (question, response) {
+export const judgeResponse = async function (responses) {
 
-    // 1. prepare the judge input
-    const judgeInput = JSON.stringify ({
+    // 1. Validate provider responses
+    if (!Array.isArray(responses) || responses.length === 0) {
+        throw new Error ("No provider responses received");
+    }
+
+    // 2. Extract the original question
+    const question = responses[0].question;
+
+    // 3. prepare the judge input
+    const judgeInput = {
         userPrompt: question,
-        candidates: response.map ((items, index) => ({
-            id: `Response ${index + 1}`,
-            response: items.response
+        candidates: responses.map((item, index) => ({
+            id: `Response ${index+1}`,
+            response: item.response
         }))
-    });
+    };
 
-    // 2. send judgeInput to Claude LLM
+    // 4. send judgeInput to Claude LLM
     const judgeResponse = await claudeClient.messages.create ({
         model: process.env.CLAUDE_MODEL,
         max_tokens: 2073,
@@ -27,14 +35,21 @@ export const judgeResponse = async function (question, response) {
         messages: [
             {
                 role: "user",
-                content: judgeInput
+                content: JSON.stringify(judgeInput)
             }
         ]
     });
 
+    // 3. Extract the generated text
+    const generatedText = judgeResponse.content
+        .filter(block => block.type === 'text')
+        .map(block => block.text)
+        .join('');
+
     return {
         provider: 'claude-judge',
         model: process.env.CLAUDE_MODEL,
-        reponse: judgeResponse
+        question,
+        response: generatedText
     };
 }
