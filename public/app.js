@@ -49,7 +49,7 @@ function setTheme(theme) {
     themeToggle.setAttribute('aria-label', `Switch to ${isLight ? 'dark' : 'day'} mode`);
     themeToggle.setAttribute('title', `Switch to ${isLight ? 'dark' : 'day'} mode`);
     themeToggle.setAttribute('aria-pressed', String(isLight));
-    themeColor.setAttribute('content', isLight ? '#f5f6f8' : '#0f1218');
+    themeColor.setAttribute('content', isLight ? '#f7f5f1' : '#0a0a0a');
 }
 
 let savedTheme = 'dark';

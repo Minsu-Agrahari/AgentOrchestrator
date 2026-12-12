@@ -11,12 +11,14 @@ const publicFiles = new Map([
     ['/', 'index.html'],
     ['/index.html', 'index.html'],
     ['/styles.css', 'styles.css'],
-    ['/app.js', 'app.js']
+    ['/app.js', 'app.js'],
+    ['/img/chai-backdrop.svg', 'img/chai-backdrop.svg']
 ]);
 const contentTypes = {
     'index.html': 'text/html; charset=utf-8',
     'styles.css': 'text/css; charset=utf-8',
-    'app.js': 'text/javascript; charset=utf-8'
+    'app.js': 'text/javascript; charset=utf-8',
+    'img/chai-backdrop.svg': 'image/svg+xml; charset=utf-8'
 };
 
 async function generateCandidateResponses(question, onCandidate) {

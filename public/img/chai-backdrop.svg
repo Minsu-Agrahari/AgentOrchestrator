@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2842" height="1132" viewBox="0 0 2842 1132" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1421 370) rotate(90) scale(600 1110)">
+      <stop stop-color="#f97316" stop-opacity=".16"/>
+      <stop offset=".55" stop-color="#f97316" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="hex" width="92" height="160" patternUnits="userSpaceOnUse" patternTransform="translate(0 -18)">
+      <path d="M46 1 90 26v52l-44 25L2 78V26L46 1Z" stroke="#fff" stroke-opacity=".07"/>
+      <path d="M46 81 90 106v52l-44 25-44-25v-52l44-25Z" stroke="#fff" stroke-opacity=".045"/>
+    </pattern>
+    <mask id="fade">
+      <rect width="2842" height="1132" fill="url(#fade-gradient)"/>
+    </mask>
+    <linearGradient id="fade-gradient" x1="1421" y1="0" x2="1421" y2="1132" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white"/>
+      <stop offset=".52" stop-color="white"/>
+      <stop offset="1" stop-color="black"/>
+    </linearGradient>
+  </defs>
+  <rect width="2842" height="1132" fill="url(#glow)"/>
+  <rect width="2842" height="1132" fill="url(#hex)" mask="url(#fade)" opacity=".72"/>
+  <ellipse cx="1421" cy="300" rx="520" ry="230" fill="#fff" fill-opacity=".018"/>
+</svg>
